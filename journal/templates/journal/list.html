@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Journal — {{ studio.full_name }} {{ studio.brand_mark }}{% endblock %}
+{% block meta_description %}Studio notes by {{ studio.full_name }} on 3D process, lighting, materials, and building things.{% endblock %}
+{% block body_class %}page-journal{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container page-head__inner">
+    <div>
+      <h1 class="page-title">Journal</h1>
+      <p class="page-lead">Notes from the studio: process, lighting decisions, material experiments, and the occasional detour into code.</p>
+    </div>
+    <p class="page-head__count">{{ articles|length }} entr{{ articles|length|pluralize:"y,ies" }}</p>
+  </div>
+</section>
+
+<section class="listing-section" aria-label="Journal entries">
+  <div class="container">
+    {% if articles %}
+    <div class="article-rows">
+      {% for article in articles %}
+      <article class="article-row">
+        <a class="article-row__media" href="{{ article.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+          {% if article.cover_image %}
+          <img src="{{ article.cover_image.url }}" alt="" loading="lazy" decoding="async">
+          {% else %}
+          <span class="article-row__placeholder"><svg class="icon" aria-hidden="true"><use href="#icon-cube"></use></svg></span>
+          {% endif %}
+        </a>
+        <div class="article-row__body">
+          <p class="meta-line">
+            {% if article.topic %}<span>{{ article.topic }}</span>{% endif %}
+            <time datetime="{{ article.published_at|date:'Y-m-d' }}">{{ article.published_at|date:"M j, Y" }}</time>
+            <span>{{ article.reading_time }} min read</span>
+          </p>
+          <h2 class="article-row__title"><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h2>
+          <p class="article-row__excerpt">{{ article.excerpt }}</p>
+          <a class="text-link" href="{{ article.get_absolute_url }}">Read article <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      {% include "partials/empty_state.html" with title="The journal is empty for now" text="Write your first article in Django admin and publish it to see it here." %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
