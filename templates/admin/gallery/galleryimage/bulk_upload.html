@@ -1,0 +1,78 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/css/portfolio_admin.css' %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+  <div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Home</a>
+    &rsaquo; <a href="{{ changelist_url }}">Gallery images</a>
+    &rsaquo; Upload multiple images
+  </div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="bulk-upload">
+  <div class="bulk-upload__head">
+    <div>
+      <h1>Upload multiple images</h1>
+      <p class="bulk-upload__subtitle">{{ subtitle }}</p>
+    </div>
+    <a class="button" href="{{ changelist_url }}">Back to gallery images</a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate id="bulk-upload-form">
+    {% csrf_token %}
+    {{ formset.management_form }}
+
+    {% if formset.non_form_errors %}
+    <div class="bulk-upload__errors">{{ formset.non_form_errors }}</div>
+    {% endif %}
+
+    <div class="bulk-dropzone" id="bulk-dropzone">
+      <input type="file" id="bulk-file-picker" accept="image/*" multiple class="bulk-dropzone__input">
+      <label for="bulk-file-picker" class="button default bulk-dropzone__button">Choose images</label>
+      <p class="bulk-dropzone__text">
+        <strong>Pick several renders at once</strong> or drop them here. A row is created for each file, then add a title and short description to every image you want to publish.
+      </p>
+    </div>
+
+    <p class="bulk-upload__hint">
+      Rows without an image are ignored. Each uploaded image needs a title and a short description. Display and thumbnail versions are generated automatically on save.
+    </p>
+
+    <div class="bulk-rows" id="bulk-rows" data-prefix="{{ formset.prefix }}">
+      {% for form in formset %}
+        {% include "admin/gallery/galleryimage/_bulk_row.html" with form=form %}
+      {% endfor %}
+    </div>
+
+    <template id="empty-row-template">
+      {% include "admin/gallery/galleryimage/_bulk_row.html" with form=formset.empty_form %}
+    </template>
+
+    <div class="bulk-upload__actions">
+      <button type="button" class="button" id="add-bulk-row">Add another row</button>
+      <div class="submit-row">
+        <button type="submit" class="default" data-submit-label="Upload images">Upload images</button>
+        <a href="{{ changelist_url }}" class="button cancel-link">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  {{ media }}
+{% endblock %}
+
+{% block admin_change_form_document_ready %}{% endblock %}
+
+{% block footer %}
+  {{ block.super }}
+  <script src="{% static 'admin/js/gallery_bulk.js' %}" defer></script>
+{% endblock %}

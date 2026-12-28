@@ -1,0 +1,6 @@
+<div class="empty-state">
+  <span class="empty-state__mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-cube"></use></svg></span>
+  <p class="empty-state__title">{{ title }}</p>
+  <p class="empty-state__text">{{ text }}</p>
+  {% if link_url %}<a class="btn btn--primary btn--small" href="{{ link_url }}">{{ link_label|default:"Explore" }}</a>{% endif %}
+</div>

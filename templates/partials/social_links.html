@@ -1,0 +1,13 @@
+{% if social_links %}
+<ul class="social-list{% if compact %} social-list--compact{% endif %}">
+  {% for link in social_links %}
+  <li>
+    <a class="social-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#icon-{{ link.platform }}"></use></svg>
+      <span>{{ link.display_label }}</span>
+      {% if not compact %}<svg class="icon icon--small social-link__arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

@@ -1,0 +1,15 @@
+<footer class="site-footer" id="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand brand--light" href="{% url 'core:home' %}" aria-label="{{ studio.full_name }} home">
+        <span class="brand__name">{{ studio.full_name }}</span>
+        <span class="brand__mark brand__mark--light">{{ studio.brand_mark }}</span>
+      </a>
+      {% if studio.footer_note %}<p class="site-footer__note">{{ studio.footer_note }}</p>{% endif %}
+    </div>
+    <div class="site-footer__meta">
+      <p>&copy; {% now "Y" %} {{ studio.full_name }}. Built with Django.</p>
+      <a class="footer-top" href="#top">Back to top <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
+    </div>
+  </div>
+</footer>

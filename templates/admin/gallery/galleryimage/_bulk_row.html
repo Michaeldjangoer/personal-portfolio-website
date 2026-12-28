@@ -1,0 +1,38 @@
+<fieldset class="bulk-row" data-bulk-row>
+  <legend class="bulk-row__legend">Image <span data-row-number></span></legend>
+  {{ form.id }}
+  <div class="bulk-row__grid">
+    <div class="bulk-row__preview" data-row-preview>
+      <span class="bulk-row__preview-empty">Preview</span>
+    </div>
+    <div class="bulk-row__fields">
+      <div class="bulk-field bulk-field--file">
+        <label for="{{ form.image.id_for_label }}">Image file</label>
+        {{ form.image }}
+        {{ form.image.errors }}
+      </div>
+      <div class="bulk-field">
+        <label for="{{ form.title.id_for_label }}">Title <span class="bulk-required">Required</span></label>
+        {{ form.title }}
+        {{ form.title.errors }}
+      </div>
+      <div class="bulk-field bulk-field--wide">
+        <label for="{{ form.description.id_for_label }}">Short description <span class="bulk-required">Required</span></label>
+        {{ form.description }}
+        {{ form.description.errors }}
+      </div>
+      <div class="bulk-field">
+        <label for="{{ form.category.id_for_label }}">Category</label>
+        {{ form.category }}
+        {{ form.category.errors }}
+      </div>
+      <div class="bulk-field">
+        <label for="{{ form.alt_text.id_for_label }}">Alt text</label>
+        {{ form.alt_text }}
+        {{ form.alt_text.errors }}
+      </div>
+    </div>
+    <button type="button" class="bulk-row__remove" data-remove-row aria-label="Remove this image row">Remove</button>
+  </div>
+  {% if form.non_field_errors %}<div class="bulk-row__errors">{{ form.non_field_errors }}</div>{% endif %}
+</fieldset>

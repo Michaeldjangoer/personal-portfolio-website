@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ studio.full_name }} {{ studio.brand_mark }} — {{ studio.role }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ studio.meta_description }}{% endblock %}">
+  <meta name="theme-color" content="#ECEEE8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}{{ studio.full_name }} {{ studio.brand_mark }} — {{ studio.role }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ studio.meta_description }}{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preload" href="{% static 'fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/hanken-grotesk-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body id="top" class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/icons.html" %}
+
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="{% url 'core:home' %}" aria-label="{{ studio.full_name }} home">
+        <span class="brand__name">{{ studio.full_name }}</span>
+        <span class="brand__mark">{{ studio.brand_mark }}</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>
+        <span class="nav-toggle__label" data-nav-label>Menu</span>
+        <span class="nav-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a href="{% url 'core:home' %}#work">Work</a></li>
+          <li><a href="{% url 'gallery:index' %}"{% if request.resolver_match.namespace == "gallery" %} class="is-current" aria-current="page"{% endif %}>Gallery</a></li>
+          <li><a href="{% url 'journal:list' %}"{% if request.resolver_match.namespace == "journal" %} class="is-current" aria-current="page"{% endif %}>Journal</a></li>
+          <li><a href="{% url 'videos:list' %}"{% if request.resolver_match.namespace == "videos" %} class="is-current" aria-current="page"{% endif %}>Videos</a></li>
+          <li><a href="{% url 'core:home' %}#about">About</a></li>
+        </ul>
+        <a class="btn btn--primary btn--small site-nav__cta" href="{% url 'core:home' %}#contact">Say hello</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/lightbox.html" %}
+
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

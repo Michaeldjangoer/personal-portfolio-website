@@ -1,0 +1,33 @@
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox__shell">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close image viewer">
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <figure class="lightbox__stage">
+      <img class="lightbox__image" src="" alt="" data-lightbox-image>
+      <div class="lightbox__nav">
+        <button class="lightbox__arrow" type="button" data-lightbox-prev aria-label="Previous image">
+          <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+        </button>
+        <span class="lightbox__counter" data-lightbox-counter aria-live="polite"></span>
+        <button class="lightbox__arrow" type="button" data-lightbox-next aria-label="Next image">
+          <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+        </button>
+      </div>
+    </figure>
+    <div class="lightbox__panel">
+      <p class="lightbox__category" data-lightbox-category></p>
+      <h2 class="lightbox__title" id="lightbox-title" data-lightbox-title></h2>
+      <p class="lightbox__description" data-lightbox-description></p>
+      <p class="lightbox__software" data-lightbox-software></p>
+      <div class="lightbox__actions">
+        <a class="text-link" data-lightbox-gallery-link href="{% url 'gallery:index' %}">Open in gallery <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <button class="lightbox__copy" type="button" data-lightbox-copy>
+          <svg class="icon icon--small" aria-hidden="true"><use href="#icon-copy"></use></svg>
+          <span data-lightbox-copy-label>Copy link</span>
+        </button>
+      </div>
+      <p class="lightbox__copy-status" data-lightbox-copy-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</dialog>
