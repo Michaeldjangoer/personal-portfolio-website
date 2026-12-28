@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load portfolio_tags %}
+
+{% block title %}{{ project.title }} — {{ studio.full_name }} {{ studio.brand_mark }}{% endblock %}
+{% block meta_description %}{{ project.summary }}{% endblock %}
+{% block og_title %}{{ project.title }} — {{ studio.full_name }} {{ studio.brand_mark }}{% endblock %}
+{% block og_description %}{{ project.summary }}{% endblock %}
+{% block body_class %}page-project-detail{% endblock %}
+
+{% block content %}
+<article class="project-page">
+  <header class="page-head page-head--compact">
+    <div class="container page-head__inner">
+      <div class="project-page__intro">
+        <a class="back-link" href="{% url 'core:project_list' %}">
+          <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+          All projects
+        </a>
+        <h1 class="page-title">{{ project.title }}</h1>
+        <p class="page-lead">{{ project.summary }}</p>
+        {% if project.tech_list %}
+        <ul class="tag-list tag-list--page">
+          {% for tech in project.tech_list %}<li class="tag">{{ tech }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if project.cover_image %}
+  <div class="container">
+    <figure class="project-page__cover">
+      <img src="{{ project.cover_image.url }}" alt="{{ project.title }} cover image" decoding="async">
+    </figure>
+  </div>
+  {% endif %}
+
+  <div class="container project-page__layout">
+    <div class="prose project-page__body">
+      {% if project.description %}
+        {{ project.description|markdownify }}
+      {% else %}
+        <p>{{ project.summary }}</p>
+      {% endif %}
+    </div>
+
+    <aside class="project-page__aside" aria-label="Project links">
+      <h2 class="project-page__aside-title">Project details</h2>
+      {% if project.tech_list %}
+      <div class="detail-block">
+        <h3 class="detail-block__label">Stack</h3>
+        <ul class="tag-list">
+          {% for tech in project.tech_list %}<li class="tag">{{ tech }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if project.repo_url or project.live_url %}
+      <div class="detail-block">
+        <h3 class="detail-block__label">Links</h3>
+        <div class="detail-links">
+          {% if project.repo_url %}
+          <a class="btn btn--primary btn--small" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon--small" aria-hidden="true"><use href="#icon-github"></use></svg>
+            View repository
+          </a>
+          {% endif %}
+          {% if project.live_url %}
+          <a class="btn btn--outline btn--small" href="{{ project.live_url }}"{% if "://" in project.live_url %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            {{ project.live_label|default:"Open project" }}
+            <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</article>
+
+{% if more_projects %}
+<section class="section section--paper project-more" aria-labelledby="more-projects-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 class="section-title" id="more-projects-title">More projects</h2>
+      </div>
+      <a class="text-link" href="{% url 'core:project_list' %}">All projects <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+    </div>
+    <ul class="project-rows">
+      {% for item in more_projects %}
+      <li class="project-row">
+        <a class="project-row__link" href="{{ item.get_absolute_url }}">
+          <span class="project-row__thumb">
+            {% if item.cover_image %}
+            <img src="{{ item.cover_image.url }}" alt="" loading="lazy" decoding="async">
+            {% else %}
+            <span class="project-row__placeholder" aria-hidden="true">{{ studio.brand_mark }}</span>
+            {% endif %}
+          </span>
+          <span class="project-row__body">
+            <span class="project-row__title">{{ item.title }}</span>
+            <span class="project-row__summary">{{ item.summary }}</span>
+          </span>
+          <span class="project-row__action">View project <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

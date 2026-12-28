@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% load static portfolio_tags %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__title-inner">{{ studio.hero_title|linebreaksbr }}</span>
+      </h1>
+      <p class="hero__intro">{{ studio.hero_intro }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'gallery:index' %}">Explore the gallery</a>
+        <a class="text-link" href="#work">See selected work <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      {% if hero_image %}
+      <figure class="hero-frame">
+        <button class="hero-frame__trigger" type="button" data-lightbox-trigger data-source="featured-data" data-index="0" aria-label="View {{ hero_image.title }} full screen" aria-haspopup="dialog">
+          <img
+            class="hero-frame__image"
+            src="{{ hero_image.display.url }}"
+            {% if hero_image.thumbnail %}srcset="{{ hero_image.thumbnail.url }} 800w, {{ hero_image.display.url }} 1800w" sizes="(min-width: 980px) 42vw, 100vw"{% endif %}
+            {% if hero_image.width %}width="{{ hero_image.width }}" height="{{ hero_image.height }}"{% endif %}
+            alt="{{ hero_image.alt_text|default:hero_image.title }}"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <span class="hero-frame__view" aria-hidden="true">
+            <svg class="icon icon--small" aria-hidden="true"><use href="#icon-expand"></use></svg>
+            View frame
+          </span>
+        </button>
+        <figcaption class="hero-frame__caption">
+          <span class="hero-frame__label">Featured frame</span>
+          <span class="hero-frame__title">{{ hero_image.title }}</span>
+          {% if hero_image.category %}<span class="hero-frame__category">{{ hero_image.category.name }}</span>{% endif %}
+        </figcaption>
+      </figure>
+      {% else %}
+      <div class="hero-frame hero-frame--empty" role="img" aria-label="Featured render placeholder">
+        <span class="hero-frame__placeholder-mark">{{ studio.brand_mark }}</span>
+        <span class="hero-frame__placeholder-text">The next render goes here.</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container hero__meta">
+    <div class="hero__meta-item">
+      <span class="meta-label">Practice</span>
+      <span class="meta-value">{{ studio.role }}</span>
+    </div>
+    {% if studio.location %}
+    <div class="hero__meta-item">
+      <span class="meta-label">Based in</span>
+      <span class="meta-value">{{ studio.location }}</span>
+    </div>
+    {% endif %}
+    {% if studio.availability %}
+    <div class="hero__meta-item">
+      <span class="meta-label">Currently</span>
+      <span class="meta-value">{{ studio.availability }}</span>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--paper work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 class="section-title" id="work-title">Selected frames</h2>
+        <p class="section-lead">A short cut from the gallery: light, form, and material studies.</p>
+      </div>
+      <a class="text-link" href="{% url 'gallery:index' %}">Open full gallery <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+    </div>
+
+    {% if mosaic_images %}
+    <div class="work-mosaic work-mosaic--{{ mosaic_images|length }}">
+      {% for image in mosaic_images %}
+      <figure class="work-tile work-tile--{{ forloop.counter }}">
+        <button class="work-tile__trigger" type="button" data-lightbox-trigger data-source="featured-data" data-index="{{ forloop.counter }}" aria-label="View {{ image.title }} full screen" aria-haspopup="dialog">
+          <img
+            src="{{ image.display.url }}"
+            {% if image.thumbnail %}srcset="{{ image.thumbnail.url }} 800w, {{ image.display.url }} 1800w" sizes="(min-width: 980px) 54vw, 100vw"{% endif %}
+            {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
+            alt="{{ image.alt_text|default:image.title }}"
+            loading="lazy"
+            decoding="async"
+          >
+        </button>
+        <figcaption class="work-tile__caption">
+          <div class="work-tile__head">
+            <span class="work-tile__title">{{ image.title }}</span>
+            {% if image.category %}<span class="work-tile__category">{{ image.category.name }}</span>{% endif %}
+          </div>
+          <p class="work-tile__description">{{ image.description|truncatechars:118 }}</p>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% else %}
+      {% include "partials/empty_state.html" with title="The gallery is warming up" text="Your first featured render will appear here as soon as you add one in Django admin." link_url="/admin/" link_label="Open Django admin" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div class="about__story">
+      <h2 class="section-title" id="about-title">{{ studio.about_title }}</h2>
+      <div class="prose about__body">{{ studio.about_body|markdownify }}</div>
+      <div class="about__actions">
+        {% if studio.resume %}
+        <a class="btn btn--primary" href="{{ studio.resume.url }}" target="_blank" rel="noopener">
+          <svg class="icon icon--small" aria-hidden="true"><use href="#icon-download"></use></svg>
+          Download CV
+        </a>
+        {% endif %}
+        <a class="text-link" href="#contact">Start a conversation <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
+      </div>
+    </div>
+
+    <aside class="about__side" aria-label="Skills and tools">
+      {% if studio.portrait %}
+      <figure class="about__portrait">
+        <img src="{{ studio.portrait.url }}" alt="Portrait of {{ studio.full_name }}" loading="lazy">
+      </figure>
+      {% endif %}
+      {% if skill_groups %}
+      <div class="skills">
+        <h3 class="skills__title">Skills &amp; tools</h3>
+        {% for group in skill_groups %}
+        <div class="skills__group">
+          <h4 class="skills__category">{{ group.name }}</h4>
+          <ul class="skills__list">
+            {% for skill in group.skills %}
+            <li class="skills__item">
+              <span class="skills__name">{{ skill.name }}</span>
+              {% if skill.description %}<span class="skills__desc">{{ skill.description }}</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+<section class="section section--paper projects" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 class="section-title" id="projects-title">Projects &amp; repositories</h2>
+        <p class="section-lead">Built things, experiments, and the code behind the studio.</p>
+      </div>
+      <a class="text-link" href="{% url 'core:project_list' %}">All projects <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+    </div>
+
+    {% if projects %}
+    <ul class="project-rows">
+      {% for project in projects %}
+      <li class="project-row">
+        <a class="project-row__link" href="{{ project.get_absolute_url }}">
+          <span class="project-row__thumb">
+            {% if project.cover_image %}
+            <img src="{{ project.cover_image.url }}" alt="" loading="lazy" decoding="async">
+            {% else %}
+            <span class="project-row__placeholder" aria-hidden="true">{{ studio.brand_mark }}</span>
+            {% endif %}
+          </span>
+          <span class="project-row__body">
+            <span class="project-row__title">{{ project.title }}</span>
+            <span class="project-row__summary">{{ project.summary }}</span>
+            {% if project.tech_list %}
+            <span class="tag-list">
+              {% for tech in project.tech_list %}<span class="tag">{{ tech }}</span>{% endfor %}
+            </span>
+            {% endif %}
+          </span>
+          <span class="project-row__action">View project <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {% include "partials/empty_state.html" with title="No projects published yet" text="Add a project in Django admin and mark it as featured to show it here." %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="section journal-preview" id="journal" aria-labelledby="journal-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 class="section-title" id="journal-title">From the journal</h2>
+        <p class="section-lead">Notes on process, light, and building things.</p>
+      </div>
+      <a class="text-link" href="{% url 'journal:list' %}">All journal entries <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+    </div>
+
+    {% if articles %}
+    <div class="journal-grid">
+      {% for article in articles %}
+      <article class="journal-card">
+        {% if article.cover_image %}
+        <a class="journal-card__media" href="{{ article.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ article.cover_image.url }}" alt="" loading="lazy" decoding="async">
+        </a>
+        {% endif %}
+        <div class="journal-card__body">
+          <p class="meta-line">
+            {% if article.topic %}<span>{{ article.topic }}</span>{% endif %}
+            <time datetime="{{ article.published_at|date:'Y-m-d' }}">{{ article.published_at|date:"M j, Y" }}</time>
+            <span>{{ article.reading_time }} min read</span>
+          </p>
+          <h3 class="journal-card__title"><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
+          <p class="journal-card__excerpt">{{ article.excerpt }}</p>
+          <a class="text-link" href="{{ article.get_absolute_url }}">Read article <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      {% include "partials/empty_state.html" with title="No journal entries yet" text="Write your first article in Django admin to see it here." %}
+    {% endif %}
+  </div>
+</section>
+
+{% if featured_video %}
+<section class="section section--paper video-preview" id="motion" aria-labelledby="motion-title">
+  <div class="container video-preview__grid">
+    <div class="video-preview__copy">
+      <h2 class="section-title" id="motion-title">Motion &amp; film</h2>
+      <p class="section-lead">Short experiments in movement, sequence, and atmosphere.</p>
+      <h3 class="video-preview__title">{{ featured_video.title }}</h3>
+      {% if featured_video.description %}<p class="video-preview__text">{{ featured_video.description|truncatewords:30 }}</p>{% endif %}
+      <div class="video-preview__actions">
+        <a class="btn btn--primary" href="{{ featured_video.get_absolute_url }}">Watch the video</a>
+        <a class="text-link" href="{% url 'videos:list' %}">All videos <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+      </div>
+    </div>
+    <a class="video-facade video-facade--large" href="{{ featured_video.get_absolute_url }}" aria-label="Watch {{ featured_video.title }}">
+      <span class="video-facade__media">
+        {% if featured_video.thumbnail_url %}
+        <img src="{{ featured_video.thumbnail_url }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        {% endif %}
+        <span class="video-facade__play" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg></span>
+      </span>
+      <span class="video-facade__caption">
+        <span>{{ featured_video.title }}</span>
+        <span class="video-facade__meta">{{ featured_video.source_label }}</span>
+      </span>
+    </a>
+  </div>
+</section>
+{% endif %}
+
+<section class="contact-room" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-room__inner">
+    <div class="contact-room__copy">
+      <h2 class="contact-room__title" id="contact-title">{{ studio.contact_heading }}</h2>
+      {% if studio.contact_text %}<p class="contact-room__text">{{ studio.contact_text }}</p>{% endif %}
+      <div class="contact-room__actions">
+        {% if studio.email %}
+        <a class="btn btn--lime" href="mailto:{{ studio.email }}">
+          <svg class="icon icon--small" aria-hidden="true"><use href="#icon-mail"></use></svg>
+          Send an email
+        </a>
+        {% endif %}
+        <a class="btn btn--outline-light" href="{% url 'gallery:index' %}">Browse the gallery</a>
+      </div>
+    </div>
+    {% if social_links %}
+    <div class="contact-room__elsewhere">
+      <p class="contact-room__label">Elsewhere</p>
+      {% include "partials/social_links.html" %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{{ featured_payload|json_script:"featured-data" }}
+{% endblock %}

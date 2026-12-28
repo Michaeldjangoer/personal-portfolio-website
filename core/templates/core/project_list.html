@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Projects — {{ studio.full_name }} {{ studio.brand_mark }}{% endblock %}
+{% block meta_description %}Projects and repositories by {{ studio.full_name }}: {{ studio.role }}.{% endblock %}
+{% block body_class %}page-projects{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container page-head__inner">
+    <div>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-lead">Things built in code, pixels, and polygons. Each entry collects the idea, the tools, and the links.</p>
+    </div>
+    <p class="page-head__count">{{ projects|length }} project{{ projects|length|pluralize }}</p>
+  </div>
+</section>
+
+<section class="listing-section" aria-label="All projects">
+  <div class="container">
+    {% if projects %}
+    <ul class="project-rows project-rows--page">
+      {% for project in projects %}
+      <li class="project-row">
+        <a class="project-row__link" href="{{ project.get_absolute_url }}">
+          <span class="project-row__thumb">
+            {% if project.cover_image %}
+            <img src="{{ project.cover_image.url }}" alt="" loading="lazy" decoding="async">
+            {% else %}
+            <span class="project-row__placeholder" aria-hidden="true">{{ studio.brand_mark }}</span>
+            {% endif %}
+          </span>
+          <span class="project-row__body">
+            <span class="project-row__title">{{ project.title }}</span>
+            <span class="project-row__summary">{{ project.summary }}</span>
+            {% if project.tech_list %}
+            <span class="tag-list">
+              {% for tech in project.tech_list %}<span class="tag">{{ tech }}</span>{% endfor %}
+            </span>
+            {% endif %}
+          </span>
+          <span class="project-row__action">View project <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {% include "partials/empty_state.html" with title="No projects published yet" text="Add a project in Django admin to start building this list." %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
