@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gallery — {{ studio.full_name }} {{ studio.brand_mark }}{% endblock %}
+{% block meta_description %}3D renders and visual studies by {{ studio.full_name }}. Browse the full gallery of frames, lighting studies, and experiments.{% endblock %}
+{% block body_class %}page-gallery{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container page-head__inner">
+    <div>
+      <h1 class="page-title">Gallery</h1>
+      <p class="page-lead">Renders, lighting studies, and visual experiments. Select any frame to see it full size and read the story behind it.</p>
+    </div>
+    <p class="page-head__count">{{ images|length }} frame{{ images|length|pluralize }}</p>
+  </div>
+</section>
+
+<section class="gallery-section" aria-label="Gallery images">
+  <div class="container">
+    {% if images %}
+    <div class="gallery-app" data-gallery-app data-initial-category="{{ initial_category }}" data-initial-frame="{{ initial_frame }}">
+      <div class="filter-bar" role="group" aria-label="Filter gallery by category">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">
+          All <span class="filter-chip__count">{{ images|length }}</span>
+        </button>
+        {% for category in categories %}
+        <button class="filter-chip" type="button" data-filter="{{ category.slug }}" aria-pressed="false">
+          {{ category.name }} <span class="filter-chip__count">{{ category.published_count }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="gallery-masonry" data-gallery-grid>
+        {% for image in images %}
+        <figure class="gallery-card" data-category="{{ image.category.slug|default:'uncategorised' }}">
+          <button class="gallery-card__trigger" type="button" data-lightbox-trigger data-source="gallery-data" data-index="{{ forloop.counter0 }}" aria-label="View {{ image.title }} full screen" aria-haspopup="dialog">
+            <img
+              src="{{ image.display.url }}"
+              {% if image.thumbnail %}srcset="{{ image.thumbnail.url }} 800w, {{ image.display.url }} 1800w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw"{% endif %}
+              {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
+              alt="{{ image.alt_text|default:image.title }}"
+              {% if forloop.counter > 2 %}loading="lazy"{% endif %}
+              decoding="async"
+            >
+            <span class="gallery-card__open" aria-hidden="true">
+              <svg class="icon icon--small" aria-hidden="true"><use href="#icon-expand"></use></svg>
+            </span>
+          </button>
+          <figcaption class="gallery-card__caption">
+            <div class="gallery-card__head">
+              <h2 class="gallery-card__title">{{ image.title }}</h2>
+              {% if image.category %}<span class="gallery-card__category">{{ image.category.name }}</span>{% endif %}
+            </div>
+            <p class="gallery-card__description">{{ image.description }}</p>
+            {% if image.software %}
+            <p class="gallery-card__software"><span>Tools</span> {{ image.software }}</p>
+            {% endif %}
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+
+      <p class="gallery-filter-empty" data-gallery-empty hidden>No frames in this category yet. Try another filter.</p>
+    </div>
+    {% else %}
+      {% include "partials/empty_state.html" with title="No frames published yet" text="Upload your first renders in Django admin. Use “Upload multiple images” to add a whole batch with titles and descriptions at once." link_url=admin_bulk_upload_url link_label="Upload images" %}
+    {% endif %}
+  </div>
+</section>
+
+{{ gallery_payload|json_script:"gallery-data" }}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/gallery.js' %}" defer></script>
+{% endblock %}
