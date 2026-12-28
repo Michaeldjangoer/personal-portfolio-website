@@ -1,0 +1,331 @@
+/* Portfolio Studio — Django admin refinements and bulk gallery uploader */
+
+.portfolio-admin-brand a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--header-link-color);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.portfolio-admin-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--header-link-color);
+  color: var(--header-bg);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+/* Gallery list thumbnails */
+.admin-gallery-thumb {
+  display: block;
+  width: 76px;
+  height: 54px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--darkened-bg);
+}
+
+.admin-gallery-preview {
+  display: block;
+  max-width: 360px;
+  height: auto;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+/* Bulk upload page */
+#content-main.bulk-upload {
+  max-width: 1120px;
+}
+
+.bulk-upload__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+}
+
+.bulk-upload__head h1 {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+}
+
+.bulk-upload__subtitle {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--body-quiet-color);
+  font-size: 0.95rem;
+}
+
+.bulk-dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-bottom: 12px;
+  padding: 20px 22px;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  background: var(--darkened-bg);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.bulk-dropzone.is-dragover {
+  border-color: var(--primary);
+  background: var(--selected-bg);
+}
+
+.bulk-dropzone.is-disabled {
+  opacity: 0.6;
+}
+
+.bulk-dropzone__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bulk-dropzone__button {
+  cursor: pointer;
+}
+
+.bulk-dropzone__text {
+  flex: 1 1 320px;
+  margin: 0;
+  color: var(--body-quiet-color);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.bulk-dropzone__text strong {
+  color: var(--body-fg);
+}
+
+.bulk-upload__hint {
+  margin: 0 0 20px;
+  color: var(--body-quiet-color);
+  font-size: 0.86rem;
+}
+
+.bulk-upload__errors {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--error-fg);
+  border-radius: 6px;
+  color: var(--error-fg);
+  font-size: 0.9rem;
+}
+
+.bulk-upload__errors ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.bulk-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bulk-row {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--body-bg);
+}
+
+.bulk-row__legend {
+  margin-left: -4px;
+  padding: 0 8px;
+  color: var(--body-fg);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.bulk-row__grid {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.bulk-row__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--hairline-color);
+  border-radius: 6px;
+  background: var(--darkened-bg);
+}
+
+.bulk-row__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bulk-row__preview-empty {
+  color: var(--body-quiet-color);
+  font-size: 0.78rem;
+}
+
+.bulk-row__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  min-width: 0;
+}
+
+.bulk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bulk-field--file,
+.bulk-field--wide {
+  grid-column: 1 / -1;
+}
+
+.bulk-field label {
+  color: var(--body-fg);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.bulk-required {
+  margin-left: 6px;
+  color: var(--body-quiet-color);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bulk-field input[type="text"],
+.bulk-field select,
+.bulk-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--body-bg);
+  color: var(--body-fg);
+  font-size: 0.9rem;
+}
+
+.bulk-field input[type="text"]:focus,
+.bulk-field select:focus,
+.bulk-field textarea:focus {
+  border-color: var(--body-quiet-color);
+  outline: 2px solid var(--body-quiet-color);
+  outline-offset: 2px;
+}
+
+.bulk-field textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.bulk-row__file {
+  max-width: 100%;
+  font-size: 0.82rem;
+}
+
+.bulk-row .errorlist {
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--error-fg);
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.bulk-row__errors {
+  margin-top: 10px;
+  color: var(--error-fg);
+  font-size: 0.82rem;
+}
+
+.bulk-row__remove {
+  align-self: start;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--body-quiet-color);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.bulk-row__remove:hover {
+  border-color: var(--error-fg);
+  color: var(--error-fg);
+}
+
+.bulk-upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.bulk-upload__actions .submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  float: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+@media (max-width: 820px) {
+  .bulk-row__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bulk-row__preview {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .bulk-row__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bulk-row__remove {
+    justify-self: start;
+  }
+}
